@@ -28,6 +28,8 @@ app.get('/',(req, res)=>{
    res.render('index')
 })
 
-app.listen(8080,()=>{
-   console.log('Servidor on-line!')
+const PORT = 8080;
+
+app.listen(PORT,()=>{
+   console.log(`Servidor on-line na porta ${PORT}!`)
 })

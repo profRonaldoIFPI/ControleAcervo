@@ -37,3 +37,26 @@ a{
 .divider{
    margin-bottom: 2em;
 }
+
+/* Sticky Footer */
+body {
+   display: flex;
+   min-height: 100vh;
+   flex-direction: column;
+}
+
+main {
+   flex: 1;
+}
+
+#rodape {
+   margin-top: auto;
+}
+
+/* Ícones das tecnologias */
+.tech-icon {
+   width: 24px;
+   height: 24px;
+   margin-right: 8px;
+   vertical-align: middle;
+}
