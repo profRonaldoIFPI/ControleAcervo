@@ -4,20 +4,176 @@
    <meta charset="UTF-8">
    <meta http-equiv="X-UA-Compatible" content="IE=edge">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Controle Acervo</title>
+   <title>2V: Vai e Volta - Controle de Acervo</title>
    <link rel="stylesheet" href="../../css/materialize.css">
    <link rel="stylesheet" href="../../css/style.css">
    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 </head>
 <body>
-   <header>
-      <nav>
-         <div class="nav-wrapper grey darken-3">
-            <a class="brand-logo">Controle Acervo</a>
-            <ul id="nav-mobile" class="right hide-on-med-and-down">
-               <li><a href="/">home</a></li>
+<header>
+   <nav>
+      <div class="nav-wrapper grey darken-3">
+         <% if (typeof user !== 'undefined' && user) { %>
+            <!-- Botão toggle sidebar -->
+            <button class="sidebar-toggle" onclick="toggleSidebar()">
+               <i class="material-icons">menu</i>
+            </button>
+         <% } %>
+         
+         <a href="/dashboard" class="brand-logo">
+            <img src="/img/logo_w.svg" alt="2V: Vai e Volta" style="height: 60px; vertical-align: middle;">
+
+         </a>
+         
+         <% if (typeof user !== 'undefined' && user) { %>
+            <!-- Menu do usuário -->
+            <ul class="right hide-on-med-and-down">
+               <li>
+                  <a class="dropdown-trigger" href="#!" data-target="dropdown-user">
+                     <i class="material-icons left">account_circle</i>
+                     <%= user.nome_usuario %>
+                     <% if (user.papel === 'admin') { %>
+                        <span class="new badge blue" data-badge-caption="admin"></span>
+                     <% } %>
+                     <i class="material-icons right">arrow_drop_down</i>
+                  </a>
+               </li>
             </ul>
-         </div>
-      </nav>
-   </header>
-   <!--final head.ejs-->   
+            
+            <!-- Dropdown do usuário -->
+            <ul id="dropdown-user" class="dropdown-content">
+               <li><a href="/perfil"><i class="material-icons left">person</i>Meu Perfil</a></li>
+               <% if (user.papel === 'admin') { %>
+                  <li class="divider"></li>
+                  <li><a href="/admin/usuarios"><i class="material-icons left">admin_panel_settings</i>Gerenciar Usuários</a></li>
+               <% } %>
+               <li class="divider"></li>
+               <li>
+                  <form method="POST" action="/logout" style="margin: 0;">
+                     <button type="submit" class="btn-flat" style="width: 100%; text-align: left; color: #9e9e9e;">
+                        <i class="material-icons left">exit_to_app</i>Sair
+                     </button>
+                  </form>
+               </li>
+            </ul>
+            
+            <!-- Menu mobile -->
+            <a href="#" data-target="mobile-menu" class="sidenav-trigger right">
+               <i class="material-icons">menu</i>
+            </a>
+         <% } else { %>
+            <!-- Menu para usuários não logados -->
+            <ul class="right hide-on-med-and-down">
+               <li><a href="/login"><i class="material-icons left">login</i>Entrar</a></li>
+               <li><a href="/registro"><i class="material-icons left">person_add</i>Criar Conta</a></li>
+            </ul>
+         <% } %>
+      </div>
+   </nav>
+   
+   <% if (typeof user !== 'undefined' && user) { %>
+      <!-- Sidenav para mobile -->
+      <ul class="sidenav" id="mobile-menu">
+         <li>
+            <div class="user-view">
+               <div class="background grey darken-2"></div>
+               <a href="/perfil">
+                  <i class="material-icons circle white grey-text">account_circle</i>
+               </a>
+               <a href="/perfil">
+                  <span class="white-text name"><%= user.nome_usuario %></span>
+               </a>
+               <a href="/perfil">
+                  <span class="white-text email"><%= user.email %></span>
+               </a>
+            </div>
+         </li>
+         <li><a href="/dashboard"><i class="material-icons">dashboard</i>Dashboard</a></li>
+         <li><a href="/colecoes"><i class="material-icons">collections</i>Coleções</a></li>
+         <li><a href="/objetos"><i class="material-icons">inventory</i>Objetos</a></li>
+         <li><a href="/pessoas"><i class="material-icons">people</i>Pessoas</a></li>
+         <li><a href="/emprestimos"><i class="material-icons">swap_horiz</i>Empréstimos</a></li>
+         <li><div class="divider"></div></li>
+         <li><a href="/perfil"><i class="material-icons">person</i>Meu Perfil</a></li>
+         <% if (user.papel === 'admin') { %>
+            <li><a href="/admin/usuarios"><i class="material-icons">admin_panel_settings</i>Gerenciar Usuários</a></li>
+         <% } %>
+         <li><div class="divider"></div></li>
+         <li>
+            <form method="POST" action="/logout" style="margin: 0; padding: 0 32px;">
+               <button type="submit" class="btn-flat" style="width: 100%; text-align: left; padding: 0;">
+                  <i class="material-icons left">exit_to_app</i>Sair
+               </button>
+            </form>
+         </li>
+      </ul>
+   <% } %>
+</header>
+
+<% if (typeof user !== 'undefined' && user) { %>
+   <!-- Sidebar -->
+   <div class="sidebar" id="sidebar">
+      <ul>
+         <li><a href="/dashboard" class="<%= typeof currentPage !== 'undefined' && currentPage === 'dashboard' ? 'active' : '' %>"><i class="material-icons">dashboard</i>Dashboard</a></li>
+         <li><a href="/colecoes" class="<%= typeof currentPage !== 'undefined' && currentPage === 'colecoes' ? 'active' : '' %>"><i class="material-icons">collections</i>Coleções</a></li>
+         <li><a href="/objetos" class="<%= typeof currentPage !== 'undefined' && currentPage === 'objetos' ? 'active' : '' %>"><i class="material-icons">inventory</i>Objetos</a></li>
+         <li><a href="/pessoas" class="<%= typeof currentPage !== 'undefined' && currentPage === 'pessoas' ? 'active' : '' %>"><i class="material-icons">people</i>Pessoas</a></li>
+         <li><a href="/emprestimos" class="<%= typeof currentPage !== 'undefined' && currentPage === 'emprestimos' ? 'active' : '' %>"><i class="material-icons">swap_horiz</i>Empréstimos</a></li>
+      </ul>
+   </div>
+<% } %>
+
+<script>
+   document.addEventListener('DOMContentLoaded', function() {
+      // Inicializar dropdown
+      var dropdowns = document.querySelectorAll('.dropdown-trigger');
+      M.Dropdown.init(dropdowns, {
+         coverTrigger: false,
+         constrainWidth: false
+      });
+      
+      // Inicializar sidenav
+      var sidenavs = document.querySelectorAll('.sidenav');
+      M.Sidenav.init(sidenavs);
+   });
+   
+   // Função para toggle da sidebar
+   function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const mainContent = document.querySelector('.main-content');
+      
+      if (window.innerWidth <= 992) {
+         // Em dispositivos móveis, usar classes show/hide
+         sidebar.classList.toggle('show');
+      } else {
+         // Em desktop, usar classes collapsed/expanded
+         sidebar.classList.toggle('collapsed');
+         if (mainContent) {
+            mainContent.classList.toggle('expanded');
+         }
+      }
+   }
+   
+   // Ajustar sidebar em redimensionamento da janela
+   window.addEventListener('resize', function() {
+      const sidebar = document.getElementById('sidebar');
+      const mainContent = document.querySelector('.main-content');
+      
+      if (window.innerWidth <= 992) {
+         // Em mobile, esconder sidebar por padrão
+         sidebar.classList.remove('collapsed');
+         sidebar.classList.remove('show');
+         if (mainContent) {
+            mainContent.classList.add('expanded');
+         }
+      } else {
+         // Em desktop, mostrar sidebar por padrão
+         sidebar.classList.remove('show');
+         sidebar.classList.remove('collapsed');
+         if (mainContent) {
+            mainContent.classList.remove('expanded');
+         }
+      }
+   });
+</script>
+<!--final head.ejs-->

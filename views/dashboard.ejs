@@ -1,0 +1,160 @@
+<%- include('./partials/head.ejs', { currentPage: 'dashboard' }) %>
+   
+   <main class="main-content">
+      <div class="container">
+      <div class="row">
+         <div class="col s12">
+            <h4 class="grey-text text-darken-3">
+               <i class="material-icons medium left">dashboard</i>
+               Bem-vindo, <%= user.nome_usuario %>!
+            </h4>
+            <% if (user.papel === 'admin') { %>
+               <p class="grey-text">Você está logado como <strong>Administrador</strong></p>
+            <% } else { %>
+               <p class="grey-text">Você está logado como <strong>Usuário</strong></p>
+            <% } %>
+         </div>
+      </div>
+
+      <!-- Estatísticas -->
+      <div class="row">
+         <div class="col s12 m6 l3">
+            <div class="card-panel center-align blue lighten-4">
+               <i class="material-icons large blue-text">collections</i>
+               <h5 class="blue-text"><%= stats.totalColecoes %></h5>
+               <p>Coleções</p>
+            </div>
+         </div>
+         <div class="col s12 m6 l3">
+            <div class="card-panel center-align green lighten-4">
+               <i class="material-icons large green-text">inventory</i>
+               <h5 class="green-text"><%= stats.totalObjetos %></h5>
+               <p>Objetos</p>
+            </div>
+         </div>
+         <div class="col s12 m6 l3">
+            <div class="card-panel center-align orange lighten-4">
+               <i class="material-icons large orange-text">swap_horiz</i>
+               <h5 class="orange-text"><%= stats.totalEmprestimos %></h5>
+               <p>Empréstimos</p>
+            </div>
+         </div>
+         <div class="col s12 m6 l3">
+            <div class="card-panel center-align red lighten-4">
+               <i class="material-icons large red-text">schedule</i>
+               <h5 class="red-text"><%= stats.emprestimosAtivos %></h5>
+               <p>Ativos</p>
+            </div>
+         </div>
+      </div>
+
+      <!-- Ações Rápidas -->
+      <div class="row">
+         <div class="col s12">
+            <div class="card">
+               <div class="card-content">
+                  <span class="card-title">
+                     <i class="material-icons left">flash_on</i>
+                     Ações Rápidas
+                  </span>
+                  <div class="row">
+                     <div class="col s12 m6 l4">
+                        <a href="/colecoes/nova" class="btn waves-effect waves-light blue">
+                           <i class="material-icons left">add</i>
+                           Nova Coleção
+                        </a>
+                     </div>
+                     <div class="col s12 m6 l4">
+                        <a href="/objetos/new" class="btn waves-effect waves-light green">
+                           <i class="material-icons left">add_box</i>
+                           Novo Objeto
+                        </a>
+                     </div>
+                     <div class="col s12 m6 l4">
+                        <a href="/emprestimos/new" class="btn waves-effect waves-light orange">
+                           <i class="material-icons left">swap_horiz</i>
+                           Novo Empréstimo
+                        </a>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <!-- Minhas Coleções -->
+      <div class="row">
+         <div class="col s12">
+            <div class="card">
+               <div class="card-content">
+                  <span class="card-title">
+                     <i class="material-icons left">collections_bookmark</i>
+                     Minhas Coleções
+                     <a href="/colecoes" class="btn-flat right grey-text">Ver todas</a>
+                  </span>
+                  <% if (colecoes && colecoes.length > 0) { %>
+                     <div class="collection">
+                        <% colecoes.slice(0, 5).forEach(function(colecao) { %>
+                           <a href="/colecoes/<%= colecao.id %>" class="collection-item">
+                              <i class="material-icons left">folder</i>
+                              <%= colecao.nome %>
+                              <span class="badge"><%= colecao.objetos_count || 0 %> objetos</span>
+                           </a>
+                        <% }); %>
+                     </div>
+                  <% } else { %>
+                     <p class="grey-text center-align">
+                        <i class="material-icons medium">folder_open</i><br>
+                        Você ainda não possui coleções.
+                        <a href="/colecoes/nova">Criar primeira coleção</a>
+                     </p>
+                  <% } %>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <!-- Empréstimos Recentes -->
+      <div class="row">
+         <div class="col s12">
+            <div class="card">
+               <div class="card-content">
+                  <span class="card-title">
+                     <i class="material-icons left">history</i>
+                     Empréstimos Recentes
+                     <a href="/emprestimos" class="btn-flat right grey-text">Ver todos</a>
+                  </span>
+                  <% if (emprestimos && emprestimos.length > 0) { %>
+                     <div class="collection">
+                        <% emprestimos.slice(0, 5).forEach(function(emprestimo) { %>
+                           <div class="collection-item">
+                              <div class="row valign-wrapper" style="margin-bottom: 0;">
+                                 <div class="col s8">
+                                    <strong><%= emprestimo.Objeto.nome %></strong><br>
+                                    <small class="grey-text">Para: <%= emprestimo.Pessoa.nome %></small>
+                                 </div>
+                                 <div class="col s4 right-align">
+                                    <% if (emprestimo.data_devolucao) { %>
+                                       <span class="chip green white-text">Devolvido</span>
+                                    <% } else { %>
+                                       <span class="chip orange white-text">Ativo</span>
+                                    <% } %>
+                                 </div>
+                              </div>
+                           </div>
+                        <% }); %>
+                     </div>
+                  <% } else { %>
+                     <p class="grey-text center-align">
+                        <i class="material-icons medium">swap_horiz</i><br>
+                        Nenhum empréstimo registrado ainda.
+                     </p>
+                  <% } %>
+               </div>
+            </div>
+         </div>
+      </div>
+      </div>
+   </main>
+
+   <%- include('./partials/footer.ejs') %>

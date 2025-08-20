@@ -1,0 +1,71 @@
+<!--inicio footer.ejs-->
+   <script src="/js/jquery.min.js"></script>
+   <script src="/js/materialize.js"></script>
+   <script src="/js/scripts.js"></script>
+   <script>
+      document.addEventListener('DOMContentLoaded', function() {
+         // Inicializar dropdowns
+         var elems = document.querySelectorAll('.dropdown-trigger');
+         var instances = M.Dropdown.init(elems, {
+            alignment: 'right',
+            coverTrigger: false
+         });
+      });
+   </script>
+   <footer class="page-footer grey darken-3" id="rodape">
+      <div class="container">
+         <div class="row">
+            <div class="col l12 offset-l1 s12">
+               <h6 class="white-text">Desenvolvido com:</h6>
+               <div class="row container section center-align">
+                  <div class="col l2 s6">
+                     <a class="grey-text text-lighten-3" href="https://nodejs.org/en/" target="_blank">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" class="tech-icon" alt="Node.js">
+                        Node.js
+                     </a>
+                  </div>
+                  <div class="col l2 s6">
+                     <a class="grey-text text-lighten-3" href="https://expressjs.com/" target="_blank">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" class="tech-icon" alt="Express.js" style="filter: invert(1);">
+                        Express.js
+                     </a>
+                  </div>
+                  <div class="col l2 s6">
+                     <a class="grey-text text-lighten-3" href="https://ejs.co/" target="_blank">
+                        <img src="https://ejs.co/favicon.svg" class="tech-icon" alt="EJS">
+                        EJS
+                     </a>
+                  </div>
+                  <div class="col l2 s6">
+                     <a class="grey-text text-lighten-3" href="https://sequelize.org/" target="_blank">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sequelize/sequelize-original.svg" class="tech-icon" alt="Sequelize">
+                        Sequelize
+                     </a>
+                  </div>
+                  <div class="col l2 s6">
+                     <a class="grey-text text-lighten-3" href="https://www.sqlite.org/" target="_blank">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" class="tech-icon" alt="SQLite">
+                        SQLite
+                     </a>
+                  </div>
+                  <div class="col l2 s6">
+                     <a class="grey-text text-lighten-3" href="https://materializecss.com/" target="_blank">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/materializecss/materializecss-original.svg" class="tech-icon" alt="Materialize">
+                        Materialize
+                     </a>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <div class="footer-copyright grey darken-4">
+         <div class="container center">
+            <a class="grey-text text-lighten-4 left">Obrigado por usar o Vai e Volta.</a>
+            <a class="grey-text text-lighten-4 right" href="https://github.com/profRonaldoIFPI/ControleAcervo" target="_blank">
+               <i class="fab fa-github" style="margin-right: 5px;"></i>GitHub
+            </a>
+         </div>
+      </div>
+   </footer>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<%- include('./partials/head.ejs', { currentPage: 'colecoes' }) %>
+   
+   <main class="main-content">
+      <div class="container">
+      <div class="row">
+         <div class="col s12">
+            <nav class="breadcrumb-nav transparent z-depth-0">
+               <div class="nav-wrapper">
+                  <div class="col s12">
+                     <a href="/dashboard" class="breadcrumb grey-text">Dashboard</a>
+                     <span class="breadcrumb grey-text text-darken-2">Coleções</span>
+                  </div>
+               </div>
+            </nav>
+         </div>
+      </div>
+
+      <div class="row">
+         <div class="col s12">
+            <div class="card">
+               <div class="card-content">
+                  <span class="card-title">
+                     <i class="material-icons left">collections</i>
+                     Minhas Coleções
+                     <a href="/colecoes/nova" class="btn-floating btn-large blue right">
+                        <i class="material-icons">add</i>
+                     </a>
+                  </span>
+                  
+                  <% if (typeof success !== 'undefined' && success) { %>
+                     <div class="card-panel green lighten-4 green-text text-darken-4">
+                        <p><i class="material-icons tiny">check_circle</i> <%= success %></p>
+                     </div>
+                  <% } %>
+                  
+                  <% if (typeof error !== 'undefined' && error) { %>
+                     <div class="card-panel red lighten-4 red-text text-darken-4">
+                        <p><i class="material-icons tiny">error</i> <%= error %></p>
+                     </div>
+                  <% } %>
+
+                  <!-- Filtros e Busca -->
+                  <div class="row">
+                     <div class="col s12 m8">
+                        <div class="input-field">
+                           <i class="material-icons prefix">search</i>
+                           <input type="text" id="busca" placeholder="Buscar coleções...">
+                           <label for="busca">Buscar</label>
+                        </div>
+                     </div>
+                     <div class="col s12 m4">
+                        <div class="input-field">
+                           <select id="filtro-tipo">
+                              <option value="todas">Todas as coleções</option>
+                              <option value="criadas">Criadas por mim</option>
+                              <option value="gerenciadas">Que gerencio</option>
+                           </select>
+                           <label>Filtrar por</label>
+                        </div>
+                     </div>
+                  </div>
+
+                  <% if (colecoes && colecoes.length > 0) { %>
+                     <div class="row" id="lista-colecoes">
+                        <% colecoes.forEach(function(colecao) { %>
+                           <div class="col s12 m6 l4 colecao-item" 
+                                data-nome="<%= colecao.nome.toLowerCase() %>" 
+                                data-tipo="<%= colecao.id_usuario_criador === user.id ? 'criadas' : 'gerenciadas' %>">
+                              <div class="card hoverable">
+                                 <div class="card-content">
+                                    <span class="card-title truncate">
+                                       <i class="material-icons left">folder</i>
+                                       <%= colecao.nome %>
+                                    </span>
+                                    <p class="grey-text">
+                                       <%= colecao.descricao ? colecao.descricao.substring(0, 100) + (colecao.descricao.length > 100 ? '...' : '') : 'Sem descrição' %>
+                                    </p>
+                                    <div class="row valign-wrapper" style="margin-bottom: 0; margin-top: 10px;">
+                                       <div class="col s6">
+                                          <small class="grey-text">
+                                             <i class="material-icons tiny">inventory</i>
+                                             <%= colecao.objetos_count || 0 %> objetos
+                                          </small>
+                                       </div>
+                                       <div class="col s6 right-align">
+                                          <% if (colecao.id_usuario_criador === user.id) { %>
+                                             <span class="chip blue white-text">Criador</span>
+                                          <% } else { %>
+                                             <span class="chip green white-text">Gerenciador</span>
+                                          <% } %>
+                                       </div>
+                                    </div>
+                                 </div>
+                                 <div class="card-action">
+                                    <a href="/colecoes/<%= colecao.id %>" class="btn-flat">
+                                       <i class="material-icons left">visibility</i>
+                                       Ver
+                                    </a>
+                                    <% if (colecao.id_usuario_criador === user.id || user.papel === 'admin') { %>
+                                       <a href="/colecoes/<%= colecao.id %>/editar" class="btn-flat">
+                                          <i class="material-icons left">edit</i>
+                                          Editar
+                                       </a>
+                                    <% } %>
+                                    <div class="right">
+                                       <a class="dropdown-trigger btn-flat" href="#" data-target="dropdown-<%= colecao.id %>">
+                                          <i class="material-icons">more_vert</i>
+                                       </a>
+                                       <ul id="dropdown-<%= colecao.id %>" class="dropdown-content">
+                                          <li><a href="/colecoes/<%= colecao.id %>/gerenciadores">Gerenciadores</a></li>
+                                          <% if (colecao.id_usuario_criador === user.id || user.papel === 'admin') { %>
+                                             <li class="divider"></li>
+                                             <li>
+                                                <a href="#" onclick="confirmarExclusao('<%= colecao.id %>', '<%= colecao.nome %>')" class="red-text">
+                                                   Excluir
+                                                </a>
+                                             </li>
+                                          <% } %>
+                                       </ul>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        <% }); %>
+                     </div>
+                  <% } else { %>
+                     <div class="center-align" style="padding: 40px;">
+                        <i class="material-icons large grey-text">folder_open</i>
+                        <h5 class="grey-text">Nenhuma coleção encontrada</h5>
+                        <p class="grey-text">Você ainda não possui coleções ou não tem acesso a nenhuma.</p>
+                        <a href="/colecoes/nova" class="btn waves-effect waves-light blue">
+                           <i class="material-icons left">add</i>
+                           Criar primeira coleção
+                        </a>
+                     </div>
+                  <% } %>
+               </div>
+            </div>
+         </div>
+      </div>
+      </div>
+   </main>
+
+   <!-- Modal de Confirmação de Exclusão -->
+   <div id="modal-excluir" class="modal">
+      <div class="modal-content">
+         <h4>Confirmar Exclusão</h4>
+         <p>Tem certeza que deseja excluir a coleção <strong id="nome-colecao-excluir"></strong>?</p>
+         <p class="red-text">Esta ação não pode ser desfeita.</p>
+      </div>
+      <div class="modal-footer">
+         <form id="form-excluir" method="POST" style="display: inline;">
+            <button type="submit" class="btn waves-effect waves-light red">
+               <i class="material-icons left">delete</i>
+               Excluir
+            </button>
+         </form>
+         <a href="#!" class="modal-close btn waves-effect waves-light grey">
+            Cancelar
+         </a>
+      </div>
+   </div>
+
+   <%- include('./partials/footer.ejs') %>
+   
+   <script>
+      document.addEventListener('DOMContentLoaded', function() {
+         // Inicializar componentes Materialize
+         var modals = document.querySelectorAll('.modal');
+         M.Modal.init(modals);
+         
+         var dropdowns = document.querySelectorAll('.dropdown-trigger');
+         M.Dropdown.init(dropdowns);
+         
+         var selects = document.querySelectorAll('select');
+         M.FormSelect.init(selects);
+         
+         // Busca em tempo real
+         const inputBusca = document.getElementById('busca');
+         const filtroTipo = document.getElementById('filtro-tipo');
+         const colecoes = document.querySelectorAll('.colecao-item');
+         
+         function filtrarColecoes() {
+            const termoBusca = inputBusca.value.toLowerCase();
+            const tipoFiltro = filtroTipo.value;
+            
+            colecoes.forEach(function(colecao) {
+               const nome = colecao.dataset.nome;
+               const tipo = colecao.dataset.tipo;
+               
+               const matchBusca = nome.includes(termoBusca);
+               const matchTipo = tipoFiltro === 'todas' || tipo === tipoFiltro;
+               
+               if (matchBusca && matchTipo) {
+                  colecao.style.display = 'block';
+               } else {
+                  colecao.style.display = 'none';
+               }
+            });
+         }
+         
+         inputBusca.addEventListener('input', filtrarColecoes);
+         filtroTipo.addEventListener('change', filtrarColecoes);
+      });
+      
+      function confirmarExclusao(colecaoId, nomeColecao) {
+         document.getElementById('nome-colecao-excluir').textContent = nomeColecao;
+         document.getElementById('form-excluir').action = '/colecoes/' + colecaoId + '/excluir';
+         
+         var modal = M.Modal.getInstance(document.getElementById('modal-excluir'));
+         modal.open();
+      }
+   </script>

@@ -15,7 +15,7 @@
                   <td><%= pessoa.telefone %></td>
                   <td><%= pessoa.email %></td>
                   <td>
-                     <a href="/pessoa/edit/<%= pessoa.id %>" class="orange lighten-2 waves-effect waves-light btn-small">
+                     <a href="/pessoas/edit/<%= pessoa.id %>" class="orange lighten-2 waves-effect waves-light btn-small">
                         <i class="material-icons">edit</i>
                      </a>
                      <a href="#" class="red lighten-2 waves-effect waves-light btn-small" onclick=javascript:confirmarDelecao(<%= pessoa.id %>)>
@@ -37,7 +37,7 @@
       <script>
          function confirmarDelecao(id){
             if (confirm("Tem certeza que deseja deletar?")){
-               window.location.href="/pesoa/delete/"+id
+               window.location.href="/pessoas/delete/"+id
             }
          }   
       </script>   

@@ -1,0 +1,49 @@
+<%- include('partials/head') %>
+
+<div class="container">
+    <div class="row">
+        <div class="col s12 m8 offset-m2 l6 offset-l3">
+            <div class="card">
+                <div class="card-content">
+                    <span class="card-title red-text">
+                        <i class="material-icons left">error</i>
+                        Erro
+                    </span>
+                    <div class="divider"></div>
+                    <br>
+                    
+                    <div class="center-align">
+                        <i class="material-icons large red-text">error_outline</i>
+                        <h5 class="red-text">Ops! Algo deu errado</h5>
+                        
+                        <% if (typeof message !== 'undefined' && message) { %>
+                            <p class="grey-text text-darken-2">
+                                <%= message %>
+                            </p>
+                        <% } else { %>
+                            <p class="grey-text text-darken-2">
+                                Ocorreu um erro inesperado. Tente novamente mais tarde.
+                            </p>
+                        <% } %>
+                        
+                        <br>
+                        <div class="row">
+                            <div class="col s12">
+                                <a href="javascript:history.back()" class="btn waves-effect waves-light grey">
+                                    <i class="material-icons left">arrow_back</i>
+                                    Voltar
+                                </a>
+                                <a href="/dashboard" class="btn waves-effect waves-light blue">
+                                    <i class="material-icons left">home</i>
+                                    Dashboard
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

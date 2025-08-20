@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title><%= colecao ? 'Editar' : 'Nova' %> Coleção - 2V: Vai e Volta</title>
+   <link rel="stylesheet" href="/css/materialize.css">
+   <link rel="stylesheet" href="/css/style.css">
+   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+   <link rel="icon" type="image/svg+xml" href="/img/favico_w.svg">
+</head>
+<body>
+   <%- include('./partials/head.ejs') %>
+   
+   <main class="container">
+      <div class="row">
+         <div class="col s12">
+            <nav class="breadcrumb-nav transparent z-depth-0">
+               <div class="nav-wrapper">
+                  <div class="col s12">
+                     <a href="/dashboard" class="breadcrumb grey-text">Dashboard</a>
+                     <a href="/colecoes" class="breadcrumb grey-text">Coleções</a>
+                     <span class="breadcrumb grey-text text-darken-2">
+                        <%= colecao ? 'Editar' : 'Nova' %> Coleção
+                     </span>
+                  </div>
+               </div>
+            </nav>
+         </div>
+      </div>
+
+      <div class="row">
+         <div class="col s12">
+            <div class="card">
+               <div class="card-content">
+                  <span class="card-title">
+                     <i class="material-icons left"><%= colecao ? 'edit' : 'add' %></i>
+                     <%= colecao ? 'Editar' : 'Nova' %> Coleção
+                  </span>
+                  
+                  <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+                     <div class="card-panel red lighten-4 red-text text-darken-4">
+                        <% errors.forEach(function(error) { %>
+                           <p><i class="material-icons tiny">error</i> <%= error.msg %></p>
+                        <% }); %>
+                     </div>
+                  <% } %>
+                  
+                  <% if (typeof error !== 'undefined' && error) { %>
+                     <div class="card-panel red lighten-4 red-text text-darken-4">
+                        <p><i class="material-icons tiny">error</i> <%= error %></p>
+                     </div>
+                  <% } %>
+
+                  <form method="POST" action="<%= colecao ? '/colecoes/' + colecao.id + '/editar' : '/colecoes/nova' %>">
+                     <div class="row">
+                        <div class="input-field col s12">
+                           <i class="material-icons prefix">collections</i>
+                           <input id="nome" name="nome" type="text" class="validate" required 
+                                  value="<%= colecao ? colecao.nome : (typeof formData !== 'undefined' ? formData.nome || '' : '') %>">
+                           <label for="nome" class="<%= (colecao && colecao.nome) || (typeof formData !== 'undefined' && formData.nome) ? 'active' : '' %>">Nome da Coleção</label>
+                        </div>
+                     </div>
+                     
+                     <div class="row">
+                        <div class="input-field col s12">
+                           <i class="material-icons prefix">description</i>
+                           <textarea id="descricao" name="descricao" class="materialize-textarea"><%= colecao ? colecao.descricao : (typeof formData !== 'undefined' ? formData.descricao || '' : '') %></textarea>
+                           <label for="descricao" class="<%= (colecao && colecao.descricao) || (typeof formData !== 'undefined' && formData.descricao) ? 'active' : '' %>">Descrição</label>
+                        </div>
+                     </div>
+
+                     <div class="row">
+                        <div class="col s12">
+                           <button class="btn waves-effect waves-light btnmenu grey darken-3" type="submit">
+                              <i class="material-icons left"><%= colecao ? 'save' : 'add' %></i>
+                              <%= colecao ? 'Salvar Alterações' : 'Criar Coleção' %>
+                           </button>
+                           <a href="<%= colecao ? '/colecoes/' + colecao.id : '/colecoes' %>" class="btn waves-effect waves-light grey">
+                              <i class="material-icons left">cancel</i>
+                              Cancelar
+                           </a>
+                        </div>
+                     </div>
+                  </form>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <% if (colecao) { %>
+         <!-- Seção de Gerenciamento de Objetos -->
+         <div class="row">
+            <div class="col s12">
+               <div class="card">
+                  <div class="card-content">
+                     <span class="card-title">
+                        <i class="material-icons left">inventory</i>
+                        Objetos da Coleção
+                        <a href="#modal-adicionar-objeto" class="btn-floating btn-small blue right modal-trigger">
+                           <i class="material-icons">add</i>
+                        </a>
+                     </span>
+                     
+                     <% if (colecao.Objetos && colecao.Objetos.length > 0) { %>
+                        <div class="collection">
+                           <% colecao.Objetos.forEach(function(objeto) { %>
+                              <div class="collection-item">
+                                 <div class="row valign-wrapper" style="margin-bottom: 0;">
+                                    <div class="col s8">
+                                       <strong><%= objeto.nome %></strong><br>
+                                       <small class="grey-text"><%= objeto.descricao %></small>
+                                    </div>
+                                    <div class="col s4 right-align">
+                                       <a href="/objetos/<%= objeto.id %>" class="btn-flat">
+                                          <i class="material-icons">visibility</i>
+                                       </a>
+                                       <form method="POST" action="/colecoes/<%= colecao.id %>/remover-objeto" style="display: inline;">
+                                          <input type="hidden" name="objeto_id" value="<%= objeto.id %>">
+                                          <button type="submit" class="btn-flat red-text" onclick="return confirm('Remover objeto da coleção?')">
+                                             <i class="material-icons">remove</i>
+                                          </button>
+                                       </form>
+                                    </div>
+                                 </div>
+                              </div>
+                           <% }); %>
+                        </div>
+                     <% } else { %>
+                        <p class="grey-text center-align">
+                           <i class="material-icons medium">inventory</i><br>
+                           Esta coleção ainda não possui objetos.
+                        </p>
+                     <% } %>
+                  </div>
+               </div>
+            </div>
+         </div>
+
+         <!-- Modal para Adicionar Objeto -->
+         <div id="modal-adicionar-objeto" class="modal">
+            <div class="modal-content">
+               <h4>Adicionar Objeto à Coleção</h4>
+               <form method="POST" action="/colecoes/<%= colecao.id %>/adicionar-objeto">
+                  <div class="input-field">
+                     <select name="objeto_id" required>
+                        <option value="" disabled selected>Escolha um objeto</option>
+                        <% if (objetosDisponiveis && objetosDisponiveis.length > 0) { %>
+                           <% objetosDisponiveis.forEach(function(objeto) { %>
+                              <option value="<%= objeto.id %>"><%= objeto.nome %></option>
+                           <% }); %>
+                        <% } %>
+                     </select>
+                     <label>Objeto</label>
+                  </div>
+                  <div class="modal-footer">
+                     <button type="submit" class="btn waves-effect waves-light blue">
+                        <i class="material-icons left">add</i>
+                        Adicionar
+                     </button>
+                     <a href="#!" class="modal-close btn waves-effect waves-light grey">
+                        Cancelar
+                     </a>
+                  </div>
+               </form>
+            </div>
+         </div>
+      <% } %>
+   </main>
+
+   <%- include('./partials/footer.ejs') %>
+   
+   <script>
+      document.addEventListener('DOMContentLoaded', function() {
+         // Inicializar modais
+         var modals = document.querySelectorAll('.modal');
+         M.Modal.init(modals);
+         
+         // Inicializar selects
+         var selects = document.querySelectorAll('select');
+         M.FormSelect.init(selects);
+      });
+   </script>
+</body>
+</html>
